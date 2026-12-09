@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-notes-app-service
+  namespace: my-notes-app-ns
+spec:
+  selector:
+    app: my-notes-app
+  type: ClusterIP
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000

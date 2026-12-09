@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes-app-deployment
+  namespace: my-notes-app-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-notes-app
+  template:
+    metadata:
+      labels:
+        app: my-notes-app
+    spec:
+      containers:
+      - name: notes-app
+        image: ddeshmukh96/k8s-notes-app
+        ports:
+        - containerPort: 8000
+
